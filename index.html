@@ -735,17 +735,58 @@
             }
         });
 
-        // Direct Contact Form Submission Handler
+        // Direct Contact Form Submission Handler (Google Apps Script)
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwJ5BvEbzI5huaQPEzKoafsPPJ1c6lHYKI-j9Skct0Q40dVcAtP5Lrij-rlUJC-0RWp/exec';
+
         const contactForm = document.getElementById('contact-form');
         const formFeedback = document.getElementById('form-feedback');
+        const feedbackIcon = formFeedback.querySelector('i');
+        const feedbackText = formFeedback.querySelector('span');
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
 
-        contactForm.addEventListener('submit', (e) => {
+        contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            formFeedback.classList.remove('hidden');
-            contactForm.reset();
-            setTimeout(() => {
-                formFeedback.classList.add('hidden');
-            }, 5000);
+
+            const payload = {
+                name: document.getElementById('sender-name').value.trim(),
+                email: document.getElementById('sender-email').value.trim(),
+                message: document.getElementById('sender-message').value.trim()
+            };
+
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin ml-2"></i>';
+            formFeedback.classList.add('hidden');
+
+            try {
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                if (result.status !== 'success') {
+                    throw new Error(result.message || 'Submission failed');
+                }
+
+                // Success styling
+                formFeedback.className = 'mt-4 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm font-medium flex items-center space-x-2';
+                feedbackIcon.className = 'fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400';
+                feedbackText.textContent = 'Thank you! Your message has been sent to Manan Gupta.';
+                contactForm.reset();
+            } catch (err) {
+                // Error styling
+                formFeedback.className = 'mt-4 p-4 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300 text-sm font-medium flex items-center space-x-2';
+                feedbackIcon.className = 'fa-solid fa-circle-exclamation text-rose-600 dark:text-rose-400';
+                feedbackText.textContent = 'Could not send message right now. Please try again later.';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+                setTimeout(() => {
+                    formFeedback.classList.add('hidden');
+                }, 5000);
+            }
         });
     </script>
 </body>
