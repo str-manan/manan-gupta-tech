@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manan Gupta | Creative Developer & Visual Storyteller</title>
+    <title>Manan Gupta | Portfolio</title>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Load Inter Font -->
@@ -736,7 +736,7 @@
         });
 
         // Direct Contact Form Submission Handler (Google Apps Script)
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwJ5BvEbzI5huaQPEzKoafsPPJ1c6lHYKI-j9Skct0Q40dVcAtP5Lrij-rlUJC-0RWp/exec';
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwIGxOxUY2FKnb5hCHP_nlzjQpX8TRt3Z515GitBbV5F0PknXB5lAOZgcpigCbYoqE9CQ/exec';
 
         const contactForm = document.getElementById('contact-form');
         const formFeedback = document.getElementById('form-feedback');
@@ -759,16 +759,12 @@
             formFeedback.classList.add('hidden');
 
             try {
-                const response = await fetch(APPS_SCRIPT_URL, {
+                await fetch(APPS_SCRIPT_URL, {
                     method: 'POST',
+                    mode: 'no-cors',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(payload)
                 });
-
-                const result = await response.json();
-                if (result.status !== 'success') {
-                    throw new Error(result.message || 'Submission failed');
-                }
 
                 // Success styling
                 formFeedback.className = 'mt-4 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm font-medium flex items-center space-x-2';
