@@ -219,15 +219,15 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
                 <div>
                     <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm uppercase tracking-wider">Visual Archive</span>
-                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Pictures & Photography</h2>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Academics</h2>
                     <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-xl">Click any photo to view it in full resolution. Filter by category to explore different shots.</p>
                 </div>
 
                 <!-- Category Filter Buttons -->
                 <div class="flex flex-wrap gap-2" id="photo-filters">
                     <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-brand-600 text-white shadow-sm transition-all">All</button>
-                    <button data-filter="travel" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Travel</button>
-                    <button data-filter="workspace" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Workspace</button>
+                    <button data-filter="certificates" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Travel</button>
+                    <button data-filter="projects" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Workspace</button>
                     <button data-filter="events" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Events</button>
                 </div>
             </div>
@@ -235,21 +235,21 @@
             <!-- Responsive Photo Grid -->
             <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Photo Item 1 -->
-                <div data-category="travel" class="photo-card group relative rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800 aspect-[4/3] cursor-pointer shadow-md hover:shadow-xl transition-all" onclick="openLightbox('image', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=85', 'Golden Hour Valley', 'Captured during a mountain expedition at sunset.')">
-                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/334155/ffffff?text=Golden+Hour+Valley';" alt="Golden Hour Valley" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div data-category="certificates" class="photo-card group relative rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800 aspect-[4/3] cursor-pointer shadow-md hover:shadow-xl transition-all" onclick="openLightbox('AI Session', 'AI Session (1 August to 8 August 2026).jpg', 'Golden Hour Valley', 'Captured during a mountain expedition at sunset.')">
+                    <img src="AI Session (1 August to 8 August 2026).jpg" onerror="this.onerror=null;this.src='AI Session (1 August to 8 August 2026).jpg';" alt="Golden Hour Valley" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-400">Travel</span>
-                        <h3 class="text-lg font-bold text-white">Golden Hour Valley</h3>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-400">certifications</span>
+                        <h3 class="text-lg font-bold text-white">AI Session</h3>
                         <p class="text-xs text-slate-300 mt-1">Click to enlarge</p>
                     </div>
                 </div>
 
                 <!-- Photo Item 2 -->
-                <div data-category="workspace" class="photo-card group relative rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800 aspect-[4/3] cursor-pointer shadow-md hover:shadow-xl transition-all" onclick="openLightbox('image', 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85', 'Late Night Coding Setup', 'My minimalist desk setup for building web applications and editing videos.')">
-                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/334155/ffffff?text=Workspace+Setup';" alt="Late Night Coding Setup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div data-category="certifications" class="photo-card group relative rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800 aspect-[4/3] cursor-pointer shadow-md hover:shadow-xl transition-all" onclick="openLightbox('image', 'Book Exhibition.jpg', 'Book Exhibition ')">
+                    <img src="Book Exhibition.jpg" onerror="this.onerror=null;this.src='Book Exhibition.jpg';" alt="Late Night Coding Setup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-400">Workspace</span>
-                        <h3 class="text-lg font-bold text-white">Late Night Coding Setup</h3>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-400">certifications</span>
+                        <h3 class="text-lg font-bold text-white">Book Exhibition </h3>
                         <p class="text-xs text-slate-300 mt-1">Click to enlarge</p>
                     </div>
                 </div>
